@@ -1,88 +1,59 @@
-"use client";
 import Image from "next/image";
+import { FiCheck } from "react-icons/fi";
+
+const features = [
+  "Profissionais experientes",
+  "Produtos de qualidade",
+  "Atendimento personalizado",
+  "Ambiente acolhedor",
+];
 
 export default function AboutSalon() {
-  const features = [
-    { p1: "Profissionais com", p2: "Anos de Experiência" },
-    { p1: "Produtos de", p2: "Alta Qualidade" },
-    { p1: "Atendimento exclusivo", p2: "e Personalizado" },
-    { p1: "Ambiente acolhedor", p2: "e Sofisticado" }
-  ];
-
   return (
-    <section className="about" id="sobre">
-      <div className="about-blur blur-1"></div>
-      <div className="about-blur blur-2"></div>
-      
+    <section className="about" id="sobre" aria-labelledby="about-title">
       <div className="about-container">
-        
-        {/* Lado Visual - Grid Editorial */}
         <div className="about-visual">
-          <div className="grid-item item-1">
-            <Image 
-              src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?q=80&w=800" 
-              alt="Interior do Salão" 
-              fill 
-              sizes="(max-width: 768px) 100vw, 50vw"
-              style={{ objectFit: "cover" }} 
+          <div className="about-photo about-photo-main">
+            <Image
+              src="https://images.unsplash.com/photo-1562322140-8baeececf3df?q=80&w=800"
+              alt="Cabeleireira secando o cabelo de uma cliente"
+              fill
+              sizes="(max-width: 760px) 90vw, (max-width: 1320px) 40vw, 530px"
             />
           </div>
-          <div className="grid-item item-2">
-            <Image 
-              src="https://images.unsplash.com/photo-1562322140-8baeececf3df?q=80&w=600" 
-              alt="Procedimento" 
-              fill 
-              sizes="(max-width: 768px) 50vw, 30vw"
-              style={{ objectFit: "cover" }} 
-            />
-          </div>
-          <div className="grid-item item-3">
-            <Image 
-              src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?q=80&w=600" 
-              alt="Detalhe Decoração" 
-              fill 
-              sizes="(max-width: 768px) 50vw, 30vw"
-              style={{ objectFit: "cover" }} 
+          <div className="about-photo about-photo-detail">
+            <Image
+              src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?q=80&w=480"
+              alt="Cadeira e bancada de um salão de beleza"
+              fill
+              sizes="(max-width: 760px) 1px, (max-width: 1320px) 16vw, 210px"
             />
           </div>
         </div>
 
-        {/* Lado Conteúdo */}
         <div className="about-content">
-          <span className="about-overline">Nossa História</span>
-          <h2 className="about-title">Mais de <span>25 anos</span> elevando o conceito de beleza</h2>
-          
+          <p className="about-overline">Nossa história</p>
+          <h2 className="about-title" id="about-title">
+            Há mais de <span>25 anos</span>, cuidando da sua beleza
+          </h2>
           <p className="about-description">
-            Desde a nossa fundação, nossa missão é unir tradição e inovação. 
-            Nascemos da paixão por cuidar de pessoas e evoluímos para nos tornar 
-            referência em resultados impecáveis e bem-estar.
+            No salão da Cida, cada atendimento começa com uma conversa para
+            entender o que você deseja e encontrar o cuidado que combina com você.
           </p>
 
           <ul className="about-list">
-            {features.map((item, index) => (
-              <li key={index}>
-                <div className="icon-wrapper">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                </div>
-                <span>
-                  {item.p1} <br /> <strong>{item.p2}</strong>
-                </span>
+            {features.map((feature) => (
+              <li key={feature}>
+                <FiCheck aria-hidden="true" />
+                <span>{feature}</span>
               </li>
             ))}
           </ul>
 
-          <div className="about-stats">
-            <div className="stat-item">
-              <strong>25+</strong>
-              <span>Anos de História</span>
-            </div>
-            <div className="stat-item">
-              <strong>1k+</strong>
-              <span>Clientes Felizes</span>
-            </div>
-          </div>
+          <a className="btn-primary about-cta" href="#services">
+            Conheça nossos serviços
+          </a>
         </div>
-
       </div>
     </section>
   );
